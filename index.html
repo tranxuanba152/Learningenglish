@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học từ vựng tiếng Anh — Geotechnical</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-row">
+    <h1>📘 Học từ vựng tiếng Anh</h1>
+    <button type="button" class="days-btn" id="days-btn" title="Xem các ngày đã ôn tập">📅 Các ngày</button>
+  </div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="review">Ôn tập</button>
+    <button class="tab-btn" data-tab="add">Thêm từ</button>
+    <button class="tab-btn" data-tab="browse">Danh sách từ</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- TAB: ÔN TẬP -->
+  <section id="tab-review" class="tab-content active">
+    <div class="stats-bar">
+      <span>Cần ôn hôm nay: <strong id="stat-due">0</strong></span>
+      <span>Tổng số từ: <strong id="stat-total">0</strong></span>
+      <span>Đã học: <strong id="stat-learned">0</strong></span>
+    </div>
+
+    <div id="review-area">
+      <div class="nav-buttons">
+        <button type="button" class="nav-btn" id="prev-card-btn" title="Xem lại từ trước">◀ Quay lại</button>
+        <button type="button" class="nav-btn" id="next-card-btn" title="Tiến tới từ đã xem sau đó">Tiến tới ▶</button>
+      </div>
+
+      <div class="flashcard" id="flashcard">
+        <div class="flashcard-inner" id="flashcard-inner">
+
+          <!-- MẶT TRƯỚC: toàn tiếng Anh -->
+          <div class="flashcard-face flashcard-front">
+            <div class="lang-tag">EN</div>
+            <div class="term-row">
+              <p class="card-term" id="card-term"></p>
+              <button type="button" class="speak-btn" id="speak-term" title="Nghe phát âm">🔊</button>
+            </div>
+            <p class="card-ipa" id="card-ipa"></p>
+
+            <div class="card-section" id="collocations-section">
+              <p class="section-label">Cụm từ hay gặp</p>
+              <ul class="collocation-list" id="collocation-list"></ul>
+            </div>
+
+            <div class="card-section" id="examples-section">
+              <p class="section-label">Ví dụ</p>
+              <ul class="example-list" id="example-list"></ul>
+            </div>
+
+            <p class="hint">(Bấm vào thẻ hoặc nhấn Space để xem nghĩa tiếng Việt)</p>
+          </div>
+
+          <!-- MẶT SAU: toàn tiếng Việt -->
+          <div class="flashcard-face flashcard-back">
+            <div class="lang-tag">VI</div>
+            <p class="card-meaning" id="card-meaning"></p>
+
+            <div class="card-section" id="collocation-meaning-section">
+              <p class="section-label">Nghĩa cụm từ hay gặp</p>
+              <ul class="meaning-list" id="collocation-meaning-list"></ul>
+            </div>
+
+            <div class="card-section" id="example-meaning-section">
+              <p class="section-label">Nghĩa câu ví dụ</p>
+              <ul class="meaning-list" id="example-meaning-list"></ul>
+            </div>
+
+            <div class="card-section" id="nuance-section">
+              <p class="section-label">Sắc thái</p>
+              <p class="card-note" id="card-nuance"></p>
+            </div>
+
+            <div class="card-section" id="usage-section">
+              <p class="section-label">Phạm vi sử dụng</p>
+              <p class="card-note" id="card-usage"></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="rating-buttons hidden" id="rating-buttons">
+        <button class="rate-btn rate-again" data-quality="2">Quên<br><small>1 phút</small></button>
+        <button class="rate-btn rate-hard" data-quality="3">Khó<br><small id="preview-hard"></small></button>
+        <button class="rate-btn rate-good" data-quality="4">Tốt<br><small id="preview-good"></small></button>
+        <button class="rate-btn rate-easy" data-quality="5">Dễ<br><small id="preview-easy"></small></button>
+      </div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <p>🎉 Không còn từ nào cần ôn hôm nay.</p>
+        <p class="hint">Quay lại vào ngày mai, hoặc thêm từ mới ở tab "Thêm từ".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: THÊM TỪ -->
+  <section id="tab-add" class="tab-content">
+    <h2>Thêm từ mới</h2>
+    <form id="add-form">
+      <label>
+        Từ / cụm từ tiếng Anh <span class="required">*</span>
+        <input type="text" id="input-term" required placeholder="ví dụ: pore water pressure">
+      </label>
+      <label>
+        Phiên âm IPA (không bắt buộc)
+        <input type="text" id="input-ipa" placeholder="ví dụ: /pɔːr ˈwɔːtər ˈpreʃər/">
+      </label>
+      <label>
+        Nghĩa tiếng Việt <span class="required">*</span>
+        <input type="text" id="input-meaning" required placeholder="ví dụ: áp lực nước lỗ rỗng">
+      </label>
+      <label>
+        Câu ví dụ (không bắt buộc — mỗi câu một dòng, 2-3 câu)
+        <textarea id="input-examples" rows="3" placeholder="Pore water pressure increased after the storm.&#10;Piezometers are used to measure pore water pressure."></textarea>
+      </label>
+      <label>
+        Cụm từ hay gặp (không bắt buộc — mỗi cụm một dòng, có thể thêm phiên âm sau dấu |)
+        <textarea id="input-collocations" rows="2" placeholder="excess pore water pressure | /ˈekses pɔːr ˈwɔːtər ˈpreʃər/"></textarea>
+      </label>
+      <label>
+        Sắc thái (không bắt buộc)
+        <input type="text" id="input-nuance" placeholder="ví dụ: mang tính báo chí, gợi cảm giác đột ngột...">
+      </label>
+      <label>
+        Phạm vi sử dụng / so với từ đồng nghĩa (không bắt buộc)
+        <input type="text" id="input-usage" placeholder="ví dụ: trang trọng hơn so với...">
+      </label>
+      <button type="submit" class="primary-btn">Thêm từ</button>
+    </form>
+    <p id="add-feedback" class="feedback hidden"></p>
+  </section>
+
+  <!-- TAB: DANH SÁCH TỪ -->
+  <section id="tab-browse" class="tab-content">
+    <h2>Danh sách từ</h2>
+    <input type="text" id="search-box" placeholder="Tìm từ...">
+    <div class="word-table-wrap">
+      <table class="word-table">
+        <thead>
+          <tr>
+            <th>Từ</th>
+            <th>Phiên âm</th>
+            <th>Nghĩa</th>
+            <th>Ngày ôn tiếp theo</th>
+            <th>Nguồn</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="word-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TRANG: CÁC NGÀY -->
+  <section id="tab-days" class="tab-content">
+    <div id="days-list-view">
+      <h2>Các ngày đã ôn tập</h2>
+      <ul class="days-list" id="days-list"></ul>
+    </div>
+    <div id="day-detail-view" class="hidden">
+      <button type="button" class="link-btn" id="back-to-days-btn">← Quay lại danh sách ngày</button>
+      <h2 id="day-detail-title"></h2>
+      <ul class="day-words-list" id="day-words-list"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <img src="avatar.jpg" alt="Trần Xuân Ba" class="footer-avatar">
+  <div class="footer-text">
+    <p class="footer-name">Trần Xuân Ba</p>
+    <p class="footer-tagline">Kỹ sư địa kỹ thuật · Tự học tiếng Anh mỗi ngày 🌱</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
