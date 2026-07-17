@@ -496,10 +496,10 @@ form input, form textarea {
 }
 
 .footer-avatar {
-  width: 96px;
-  height: auto;
-  border-radius: 8px;
-  object-fit: contain;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
   box-shadow: 0 0 0 1px var(--border);
   flex-shrink: 0;
 }
